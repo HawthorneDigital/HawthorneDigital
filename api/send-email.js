@@ -1,3 +1,14 @@
+function formatMessage(value){
+ const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const inline=s=>escape(s).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*\n]+)\*/g,'<em>$1</em>').replace(/__([^\n]+?)__/g,'<u>$1</u>');
+ let html='',list='';
+ for(const line of value.replace(/\r\n?/g,'\n').split('\n')){
+  const match=line.match(/^(- |\d+\. )(.*)$/); const type=match?(match[1]==='- '?'ul':'ol'):'';
+  if(list!==type){if(list)html+='</'+list+'>';if(type)html+='<'+type+' style="margin:4px 0;padding-left:24px">';list=type;}
+  html+=type?'<li>'+inline(match[2])+'</li>':'<div>'+ (inline(line)||'<br>')+'</div>';
+ }
+ if(list)html+='</'+list+'>';return html;
+}
 // Vercel Node function. No additional npm dependencies required.
 const URL = 'https://pmtwrbgjzcxtjdjygxps.supabase.co';
 const KEY = 'sb_publishable_lyGr71TWY7VpI73wPeJdMg_U6knl2s_';
@@ -33,10 +44,11 @@ module.exports = async function(req,res){
  const lists=[b.to,b.cc||[],b.bcc||[]];
  if(!validSender(b.from)||!lists.every(a=>Array.isArray(a)&&a.every(valid))||!b.to.length||lists.flat().length>10||typeof b.subject!=='string'||!b.subject.trim()||b.subject.length>200||/[\r\n]/.test(b.subject)||typeof b.message!=='string'||!b.message.trim()||b.message.length>30000) return res.status(400).json({error:'Check sender, recipients, subject and message'});
  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const body=esc(b.message).replace(/\r?\n/g,'<br>');
- const html=`<div style="width:100%;font-family:Arial,sans-serif;color:#26324a;line-height:1.7"><div style="overflow-wrap:anywhere">${body}</div>${b.branded===true?`<div style="padding-top:24px">${signature(b.from)}</div>`:''}</div>`;
+ const body=formatMessage(b.message);
+ const plainMessage=b.message.replace(/\*\*([^*\n]+)\*\*/g,'$1').replace(/\*([^*\n]+)\*/g,'$1').replace(/__([^\n]+?)__/g,'$1');
+ const html=`<div style="width:100%;font-family:Arial,sans-serif;color:#26324a;line-height:1.7"><div style="overflow-wrap:anywhere;white-space:pre-wrap">${body}</div>${b.branded===true?`<div style="padding-top:24px">${signature(b.from)}</div>`:''}</div>`;
  if(!process.env.RESEND_ADMIN_API_KEY) return res.status(503).json({error:'Email service not configured'});
- const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_ADMIN_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:`Hawthorne Digital <${b.from}>`,to:b.to,...(lists[1].length?{cc:lists[1]}:{}),...(lists[2].length?{bcc:lists[2]}:{}),subject:b.subject,text:b.branded===true?b.message+"\n\n"+signatureText(b.from):b.message,html})});
+ const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_ADMIN_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:`Hawthorne Digital <${b.from}>`,to:b.to,...(lists[1].length?{cc:lists[1]}:{}),...(lists[2].length?{bcc:lists[2]}:{}),subject:b.subject,text:b.branded===true?plainMessage+"\n\n"+signatureText(b.from):plainMessage,html})});
  if(!r.ok) return res.status(502).json({error:'Resend rejected the request. Check Resend logs.'});
  const result=await r.json();return res.status(200).json({id:result.id});
  }catch(e){return res.status(500).json({error:'Unable to process email request'});}
