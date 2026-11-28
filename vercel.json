@@ -1,6 +1,15 @@
-
 {
   "routes": [
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "host",
+          "value": "internal.hawthornedigital.co.uk"
+        }
+      ],
+      "dest": "/admin/index.html"
+    },
     {
       "src": "^/$",
       "has": [
