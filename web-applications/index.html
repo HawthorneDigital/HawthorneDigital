@@ -632,6 +632,22 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
         scroll-behavior:auto!important;
     }
 }
+
+/* Web application visual enhancements */
+main .eyebrow::before{display:none}
+.app-hero{background:radial-gradient(ellipse at 80% 30%,#dce8ff,transparent 55%),linear-gradient(120deg,#fff,#edf3fc);isolation:isolate}
+.app-hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#2856b10c 1px,transparent 1px),linear-gradient(90deg,#2856b10c 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(90deg,transparent,#000);animation:hdGrid 18s linear infinite}
+@keyframes hdGrid{to{background-position:72px 36px}}
+.app-dashboard{transform:none;background:#111d35;border:1px solid #435a80;box-shadow:0 30px 80px #202b4c40;transition:transform .35s}
+.app-dashboard-main{background:#16243e}.app-dashboard-header strong,.app-dashboard-intro strong,.app-stat strong{color:#fff}.app-dashboard-intro small,.app-stat span{color:#b8c9e5}.app-stat,.app-chart{background:#202f4b;border-color:#344968}.app-dashboard-header{border-color:#344968}.app-sidebar{background:#101a30}.app-chart span{transform-origin:bottom;animation:hdBars 1.5s cubic-bezier(.2,.8,.2,1) both}.app-chart span:nth-child(2n){animation-delay:.2s}@keyframes hdBars{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
+.app-visual{perspective:1000px}.hero-copy{animation:hdEnter .8s both}.app-visual{animation:hdEnter 1s .15s both}@keyframes hdEnter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hd-demo-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.hd-demo-tabs button{border:1px solid #526789;background:transparent;color:#c7d7f2;border-radius:5px;padding:5px 9px;font-size:10px;cursor:pointer}.hd-demo-tabs button[aria-pressed=true]{background:#2856b1;color:white;border-color:#7197e8}.hd-demo-label{color:#b8c9e5;font-size:10px;margin-top:9px}
+.feature-card,.type-card{border-radius:16px;position:relative;overflow:hidden}.feature-card{background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),#e4edff,transparent 75%),white}.feature-card:hover{border-color:#a9bfe8}.feature-icon svg,.floating-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.type-visual{padding:0;height:210px;position:relative;overflow:hidden}.type-visual img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.type-card:hover img{transform:scale(1.07)}.type-visual-inner{position:absolute;bottom:12px;right:12px;width:56%;height:94px;padding:10px;box-shadow:0 8px 30px #101a3050}.mock-box{height:32px}.mock-line{height:6px;margin-bottom:7px}.intro-image,.experience-image{overflow:hidden;border-radius:16px;position:relative}.intro-image img,.experience-image img{transition:transform .8s}.intro-image:hover img,.experience-image:hover img{transform:scale(1.04)}
+.hd-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.hd-reveal.hd-visible{opacity:1;transform:none}.process-section{background:radial-gradient(ellipse at 90% 0,#36599b,transparent 60%),#17233f}.process-card{position:relative;overflow:hidden;transition:background .3s,transform .3s}.process-card:hover{background:#ffffff16;transform:translateY(-5px)}.process-card::before{content:"";position:absolute;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,#9cbcff,transparent);animation:hdScan 4s infinite}@keyframes hdScan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.hd-extra{background:#f2f6fc}.hd-extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.hd-detail{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden}.hd-detail img{width:100%;height:230px;object-fit:cover;display:block}.hd-detail div{padding:28px}.hd-detail h3{margin:0 0 12px;font-size:23px}.hd-detail p{color:var(--muted);margin:0}.hd-detail ul{padding-left:20px;color:var(--navy);font-size:14px}.cta-panel{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 10%,#4e79cf,transparent 60%),linear-gradient(125deg,var(--navy),var(--blue));border-radius:18px}.faq-question span{transition:transform .3s}.faq-item.active .faq-answer{animation:hdEnter .3s both}#what-we-build{scroll-margin-top:130px}
+@media(max-width:650px){.hd-extra-grid{grid-template-columns:1fr}.app-dashboard{min-height:420px}.floating-card.one{top:12px}.floating-card.two{bottom:-18px}.app-visual{margin:15px 0 25px}.type-visual{height:220px}}
+@media(prefers-reduced-motion:reduce){main *,main *::before,main *::after{animation:none!important;transition:none!important}.hd-reveal{opacity:1;transform:none}}
+
 </style>
 </head>
 
@@ -764,15 +780,15 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
 
                     <div class="app-dashboard-header">
                         <strong>Business Overview</strong>
-                        <span>● System Online</span>
+                        <span>● Interactive demo</span>
                     </div>
 
                     <div class="app-dashboard-intro">
                         <strong>Welcome back.</strong>
-                        <small>Here's an overview of your workspace.</small>
+                        <small>Explore an example workspace.</small>
                     </div>
 
-                    <div class="app-stats">
+                    <div class="hd-demo-tabs" role="group" aria-label="Example dashboard views"><button type="button" aria-pressed="true" data-view="projects">Projects</button><button type="button" aria-pressed="false" data-view="customers">Customers</button><button type="button" aria-pressed="false" data-view="bookings">Bookings</button></div><div class="app-stats">
                         <div class="app-stat">
                             <span>Projects</span>
                             <strong>24</strong>
@@ -792,7 +808,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
                     <div class="app-chart">
                         <span></span><span></span><span></span>
                         <span></span><span></span><span></span>
-                    </div>
+                    </div><div class="hd-demo-label">Illustrative data · select a workspace above</div>
 
                 </div>
             </div>
@@ -904,7 +920,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
         <div class="feature-grid">
 
             <article class="feature-card">
-                <div class="feature-icon">⚙</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/></svg></div>
                 <h3>Custom Functionality</h3>
                 <p>
                     Features and tools planned around
@@ -913,7 +929,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
             </article>
 
             <article class="feature-card">
-                <div class="feature-icon">▣</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg></div>
                 <h3>Management Dashboards</h3>
                 <p>
                     Organised dashboards that help bring
@@ -922,7 +938,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
             </article>
 
             <article class="feature-card">
-                <div class="feature-icon">♧</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg></div>
                 <h3>Role-Based Access</h3>
                 <p>
                     Different access levels and permissions
@@ -931,7 +947,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
             </article>
 
             <article class="feature-card">
-                <div class="feature-icon">↻</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 13-3l2 2M4 17l2 2a8 8 0 0 0 13-3"/></svg></div>
                 <h3>Workflow Improvements</h3>
                 <p>
                     Digital processes that help reduce
@@ -940,7 +956,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
             </article>
 
             <article class="feature-card">
-                <div class="feature-icon">⌘</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h9v9M6 9v9h9"/></svg></div>
                 <h3>System Integrations</h3>
                 <p>
                     Where technically supported, applications
@@ -949,7 +965,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
             </article>
 
             <article class="feature-card">
-                <div class="feature-icon">◇</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="15" height="12" rx="2"/><rect x="18" y="10" width="4" height="10" rx="1"/><path d="M6 20h7"/></svg></div>
                 <h3>Responsive Experiences</h3>
                 <p>
                     Interfaces designed to work across
@@ -984,7 +1000,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
         <div class="types-grid">
 
             <article class="type-card">
-                <div class="type-visual">
+                <div class="type-visual"><img loading="lazy" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Team planning a business system">
                     <div class="type-visual-inner">
                         <div class="mock-line short"></div>
                         <div class="mock-line medium"></div>
@@ -1008,7 +1024,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
             </article>
 
             <article class="type-card">
-                <div class="type-visual">
+                <div class="type-visual"><img loading="lazy" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Customer using a digital service">
                     <div class="type-visual-inner">
                         <div class="mock-line short"></div>
                         <div class="mock-row">
@@ -1031,7 +1047,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
             </article>
 
             <article class="type-card">
-                <div class="type-visual">
+                <div class="type-visual"><img loading="lazy" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Business analytics workspace">
                     <div class="type-visual-inner">
                         <div class="mock-line medium"></div>
                         <div class="mock-line short"></div>
@@ -1057,6 +1073,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
     </div>
 </section>
 
+<section class="section hd-extra"><div class="container"><div class="section-heading center"><span class="eyebrow">Beyond a standard website</span><h2>Connect your people, processes and information.</h2><p>Explore the practical features we can discuss as part of a bespoke application.</p></div><div class="hd-extra-grid"><article class="hd-detail"><img loading="lazy" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Data visualisation on a computer screen"><div><h3>Reporting &amp; automation</h3><p>Bring everyday operations into a single workspace and reduce unnecessary manual steps.</p><ul><li>Custom reports and searchable records</li><li>Notifications and approval workflows</li><li>Integrations with compatible services</li></ul></div></article><article class="hd-detail"><img loading="lazy" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="People working together with a laptop"><div><h3>Secure, connected workspaces</h3><p>Plan access around the people who use your application, with security requirements considered from the outset.</p><ul><li>Staff and customer account areas</li><li>Role-based permissions and authentication</li><li>Data handling and maintenance planning</li></ul></div></article></div></div></section>
 <!-- PROCESS -->
 
 <section class="section process-section">
@@ -1541,5 +1558,6 @@ h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
 })();
 </script>
 
+<script>(()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches; if(!reduced&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('hd-visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('main .section-heading,main .feature-card,main .type-card,main .process-card,main .intro-image,main .intro-copy,main .experience-copy,main .experience-image,main .hd-detail').forEach(el=>{el.classList.add('hd-reveal');observer.observe(el)})}document.querySelectorAll('main .feature-card').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')}));const views={projects:[['Projects','24'],['Tasks','86'],['Completed','72%'],[38,58,45,80,65,94]],customers:[['Customers','128'],['Enquiries','32'],['Resolved','91%'],[50,75,58,90,82,95]],bookings:[['Bookings','46'],['Pending','12'],['Confirmed','84%'],[25,48,78,56,92,84]]};document.querySelectorAll('.hd-demo-tabs button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.hd-demo-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));const v=views[btn.dataset.view];document.querySelectorAll('.app-stat').forEach((el,i)=>{el.querySelector('span').textContent=v[i][0];el.querySelector('strong').textContent=v[i][1]});document.querySelectorAll('.app-chart span').forEach((el,i)=>{el.style.height=v[3][i]+'%';if(!reduced&&el.animate)el.animate([{transform:'scaleY(.1)'},{transform:'scaleY(1)'}],{duration:550,easing:'ease-out'})})}));})();</script>
 </body>
 </html>
