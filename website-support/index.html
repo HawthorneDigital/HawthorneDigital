@@ -151,9 +151,7 @@ button{font:inherit}
     font-size:12px;font-weight:800;letter-spacing:1.7px;
     text-transform:uppercase;
 }
-.eyebrow::before{
-    content:"";width:25px;height:2px;background:currentColor;
-}
+
 h1,h2,h3{line-height:1.15;letter-spacing:-1px;color:var(--navy)}
 .section{padding:100px 0}
 .section-heading{max-width:720px;margin-bottom:45px}
@@ -572,6 +570,43 @@ body.modal-open{overflow:hidden}
         scroll-behavior:auto!important;
     }
 }
+
+/* Futuristic website support refresh */
+main{overflow:hidden}
+main .eyebrow{gap:0;letter-spacing:2px;margin-bottom:14px}
+main .section{padding:76px 0}
+main .support-hero{padding:80px 0 88px;background:radial-gradient(ellipse at 82% 45%,#dce8ff 0,transparent 48%),linear-gradient(125deg,#fff,#f4f7fd)}
+.support-hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(40,86,177,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(40,86,177,.055) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+.hero-grid{z-index:1;gap:55px}
+.hero-copy h1{letter-spacing:-.055em;font-size:clamp(40px,5.5vw,72px)}
+.hero-copy h1 span{display:block;background:linear-gradient(100deg,#2856b1,#477dd8);background-clip:text;-webkit-background-clip:text;color:transparent}
+main .btn{border-radius:8px;min-height:52px}
+main .btn:focus-visible,main button:focus-visible{outline:3px solid #6c9cf4;outline-offset:4px}
+.bracket-dashboard{transform:none;border-radius:22px;padding:12px;box-shadow:0 30px 85px #202b4c26;background:linear-gradient(145deg,#fff,#f5f8ff)}
+.bracket-top{padding:16px;background:#202b4c;border-radius:13px;color:white;border:0}
+.bracket-brand{color:white}.bracket-brand-icon{background:#ffffff20}.bracket-preview-label{color:#c5d7fa;letter-spacing:1px}
+.bracket-body{padding:26px 16px 16px}.ticket{background:white;border-radius:12px;transition:transform .2s,border-color .2s}.ticket:hover{transform:translateX(3px);border-color:#91afe5}
+.bracket-bottom{border-radius:10px;background:#fff4df;color:#765211;border:1px solid #f1dfb6}
+.floating-card{border-radius:14px;box-shadow:0 15px 40px #202b4c1a}.floating-card.one{top:-26px;left:18px}.floating-card.two{bottom:-24px;right:12px}.bracket-visual{margin:26px 0}
+.trust-strip{background:linear-gradient(110deg,#202b4c,#294b87);padding:22px 0}
+.features-section{background:linear-gradient(180deg,#f5f8fe,#fff)}
+.feature-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.feature-card{grid-column:span 2;position:relative;overflow:hidden;border-radius:18px;padding:30px;min-height:220px;background:linear-gradient(145deg,#fff,#f7faff);transition:transform .3s,box-shadow .3s,border-color .3s}
+.feature-card:nth-child(1),.feature-card:nth-child(2){grid-column:span 3;min-height:235px}
+.feature-card:nth-child(6){grid-column:span 6;min-height:170px}
+.feature-card::after{content:"";position:absolute;right:-48px;top:-48px;width:150px;height:150px;border:1px solid #2856b114;border-radius:50%;box-shadow:0 0 0 20px #2856b107,0 0 0 40px #2856b105;pointer-events:none}
+.feature-card:hover{border-color:#a8bde5}.feature-icon{border-radius:14px;background:#e8effc;width:54px;height:54px}.feature-icon svg,.floating-icon svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.feature-card h3{font-size:21px;letter-spacing:-.5px}.feature-card p{max-width:560px}
+.bracket-section{background:#fff}.bracket-info-panel{border-radius:22px;background:radial-gradient(circle at 100% 0,#385d9f,transparent 60%),#202b4c;box-shadow:0 24px 65px #202b4c20;padding:36px}.bracket-info-row{padding:15px;border:1px solid #ffffff20;border-radius:12px;margin-top:12px;background:#ffffff08}
+.process-section{background:radial-gradient(ellipse at 85% 0,#345a9b,transparent 60%),#182440}.process-card{border-radius:16px;padding:26px;transition:background .2s,transform .2s}.process-card:hover{background:#ffffff12;transform:translateY(-4px)}.process-number{margin-bottom:24px}
+.faq-list{border:0;display:grid;gap:10px}.faq-item{border:1px solid var(--border);border-radius:13px;padding:0 20px;background:#fff}.faq-item.active{border-color:#a8bde5;background:#f8faff}.faq-question{padding:20px 0}.faq-answer{padding-bottom:20px}
+.cta-section{padding:40px 0 76px}.cta-panel{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 90% 10%,#477dd8,transparent 55%),linear-gradient(125deg,#202b4c,#2856b1)}
+.bracket-modal{border-radius:20px}.modal-icon{border-radius:16px}
+#support-services{scroll-margin-top:140px}
+@media(max-width:900px){.hero-grid{gap:36px}.feature-card,.feature-card:nth-child(n){grid-column:span 3;min-height:0}.bracket-visual{max-width:650px;width:100%;margin:26px auto}.faq-layout{gap:30px}}
+@media(max-width:650px){main .section{padding:54px 0}main .support-hero{padding:52px 0 62px}.feature-grid{grid-template-columns:1fr}.feature-card,.feature-card:nth-child(n){grid-column:auto;padding:24px}.floating-card.one{left:4px}.floating-card.two{right:4px}.bracket-info-panel{padding:24px}.cta-section{padding:24px 0 54px}.hero-copy h1{font-size:clamp(39px,10vw,55px)}}
+@media(max-width:380px){.floating-card{position:static;margin-top:8px;animation:none}.bracket-visual{margin:0}.bracket-top{padding:10px}.bracket-preview-label{font-size:9px}.ticket{gap:5px}}
+
 </style>
 </head>
 <body>
@@ -752,7 +787,7 @@ body.modal-open{overflow:hidden}
                         Bracket
                     </div>
                     <span class="bracket-preview-label">
-                        SUPPORT SYSTEM 
+                        ILLUSTRATIVE PREVIEW
                     </span>
                 </div>
 
@@ -853,7 +888,7 @@ body.modal-open{overflow:hidden}
         <div class="feature-grid">
 
             <article class="feature-card">
-                <div class="feature-icon">✎</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16 4l4 4L8 20H4v-4z"/></svg></div>
                 <h3>Content Updates</h3>
                 <p>
                     Need to update your services, replace images,
@@ -863,7 +898,7 @@ body.modal-open{overflow:hidden}
             </article>
 
             <article class="feature-card">
-                <div class="feature-icon">⚙</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3m-8 8-3 3"/></svg></div>
                 <h3>Website Maintenance</h3>
                 <p>
                     Routine maintenance and checks to help keep
@@ -872,7 +907,7 @@ body.modal-open{overflow:hidden}
             </article>
 
             <article class="feature-card">
-                <div class="feature-icon">⌘</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4M9 22h6"/></svg></div>
                 <h3>Technical Troubleshooting</h3>
                 <p>
                     If something isn't working properly, we can
@@ -882,7 +917,7 @@ body.modal-open{overflow:hidden}
             </article>
 
             <article class="feature-card">
-                <div class="feature-icon">↻</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 14-2l1 6M4 12l1 6a8 8 0 0 0 14-2"/></svg></div>
                 <h3>Software Updates</h3>
                 <p>
                     Where applicable, we can help manage website
@@ -891,7 +926,7 @@ body.modal-open{overflow:hidden}
             </article>
 
             <article class="feature-card">
-                <div class="feature-icon">▣</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 15h8"/></svg></div>
                 <h3>Backup Assistance</h3>
                 <p>
                     We can discuss backup arrangements and
@@ -901,7 +936,7 @@ body.modal-open{overflow:hidden}
             </article>
 
             <article class="feature-card">
-                <div class="feature-icon">◈</div>
+                <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></svg></div>
                 <h3>Design Improvements</h3>
                 <p>
                     From small layout changes to improving
